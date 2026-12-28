@@ -6,7 +6,16 @@
     See README.md for step-by-step instructions.
 */
 window.CONVENTION = {
-  name: "[Convention Name]",
+  name: "BYU Braver Angels Peacemaking Convention",
+
+  // Logos at the top of the page. Put the picture in an "images" folder, then add a line like
+  //   { file: "images/logo.png", alt: "Convention logo" },
+  logos: [
+    { file: "images/braver-angels-logo.svg", alt: "Braver Angels" }
+  ],
+
+  // Shown above each day's schedule. Leave "" to hide.
+  timeNote: "Sessions end 10 minutes early so you have time to get to the next one.",
 
   contact: {
     phone: "435-899-1171",
@@ -20,7 +29,7 @@ window.CONVENTION = {
   },
 
   days: [
-    { id: "friday",   label: "Friday",   date: "2027-02-19", ends: "21:30", showDayEnd: true },
+    { id: "friday",   label: "Friday",   date: "2027-02-19", ends: "21:00", showDayEnd: true },
     { id: "saturday", label: "Saturday", date: "2027-02-20", ends: "18:00" }
   ],
 
@@ -28,9 +37,13 @@ window.CONVENTION = {
     { id: "t1", label: "Track 1", name: "BYU Connections with Peacemaking" },
     { id: "t2", label: "Track 2", name: "BA offerings" },
     { id: "t3", label: "Track 3", name: "Red / Blue Workshop", limited: true },
-    { id: "t4", label: "Track 4", name: "CCI Immigration Series", limited: true },
+    { id: "t4", label: "Track 4", name: "CCI Immigration Series", limited: true,
+      note: "Plan to stay with this track the whole time." },
     { id: "t5", label: "Track 5", name: "Debates" }
   ],
+
+  // Shown with the track buttons.
+  trackTip: "You can choose sessions from different tracks. The exception is Track 4: plan to stay with it the whole time.",
 
   /*  SESSIONS
       id          used in the web address and the handouts folder. Don't change it once shared.
@@ -82,7 +95,7 @@ window.CONVENTION = {
       handouts: []
     },
     {
-      id: "fri-opening-plenary", day: "friday", start: "18:30", end: "20:00", approx: true,
+      id: "fri-opening-plenary", day: "friday", start: "18:30", end: "19:50", approx: true,
       title: "Opening Plenary",
       room: "Auditorium 2254",
       presenters: [ { role: "Keynote", name: "", confirmed: false } ],
@@ -90,7 +103,7 @@ window.CONVENTION = {
       handouts: []
     },
     {
-      id: "fri-film-a-house-united", day: "friday", start: "20:00", end: "21:30", approx: true,
+      id: "fri-film-a-house-united", day: "friday", start: "20:00", end: "21:00", approx: true,
       tag: "Track 1",
       title: "Film screening of “A House United” and Q&A",
       room: "Auditorium 2254",
@@ -112,7 +125,7 @@ window.CONVENTION = {
       handouts: []
     },
     {
-      id: "fri-immigration-debate", day: "friday", start: "20:00", end: "21:30", approx: true,
+      id: "fri-immigration-debate", day: "friday", start: "20:00", end: "21:00", approx: true,
       title: "Debate on immigration",
       room: "Ballroom",
       presenters: [ { role: "Chair", name: "Dan Jones" } ],
@@ -239,7 +252,7 @@ window.CONVENTION = {
 
     // ───────────── SATURDAY: TRACK 3 ─────────────
     {
-      id: "t3-red-blue-1", day: "saturday", track: "t3", start: "09:30", end: "13:00",
+      id: "t3-red-blue-1", day: "saturday", track: "t3", start: "09:30", end: "12:50",
       title: "Red / Blue workshop, part 1",
       room: "Rooms 2265 and 2267",
       presenters: [ "Erika Munson", "Emily Taylor" ],
@@ -247,7 +260,7 @@ window.CONVENTION = {
       handouts: []
     },
     {
-      id: "t3-red-blue-2", day: "saturday", track: "t3", start: "14:00", end: "15:30",
+      id: "t3-red-blue-2", day: "saturday", track: "t3", start: "14:00", end: "15:20",
       title: "Red / Blue workshop, part 2",
       room: "Rooms 2265 and 2267",
       presenters: [ "Erika Munson", "Emily Taylor" ],
@@ -265,7 +278,7 @@ window.CONVENTION = {
 
     // ───────────── SATURDAY: TRACK 4 ─────────────
     {
-      id: "t4-common-ground-1", day: "saturday", track: "t4", start: "09:30", end: "13:00",
+      id: "t4-common-ground-1", day: "saturday", track: "t4", start: "09:30", end: "12:50",
       title: "Common Ground workshop, part 1",
       room: "Room 2258",
       presenters: [ "David Lapp", "Chelsea Johnson" ],
@@ -274,7 +287,7 @@ window.CONVENTION = {
       handouts: []
     },
     {
-      id: "t4-common-ground-2", day: "saturday", track: "t4", start: "14:00", end: "15:30", approx: true,
+      id: "t4-common-ground-2", day: "saturday", track: "t4", start: "14:00", end: "15:20", approx: true,
       title: "Common Ground workshop, part 2",
       room: "Room 2258",
       presenters: [ "David Lapp", "Chelsea Johnson" ],
@@ -282,7 +295,7 @@ window.CONVENTION = {
       handouts: []
     },
     {
-      id: "t4-constituent-activity", day: "saturday", track: "t4", start: "15:30", end: "17:00",
+      id: "t4-constituent-activity", day: "saturday", track: "t4", start: "15:30", end: "16:50",
       title: "Constituent Activity",
       room: "Room 2258",
       presenters: [
@@ -296,7 +309,7 @@ window.CONVENTION = {
 
     // ───────────── SATURDAY: TRACK 5 ─────────────
     {
-      id: "t5-morning-debate", day: "saturday", track: "t5", start: "09:30", end: "11:00", approx: true,
+      id: "t5-morning-debate", day: "saturday", track: "t5", start: "09:30", end: "10:50", approx: true,
       title: "Debate",
       room: "Ballroom",
       presenters: [ { role: "Chair", name: "Dan Jones" } ],
@@ -305,7 +318,7 @@ window.CONVENTION = {
       handouts: []
     },
     {
-      id: "t5-free-time", day: "saturday", track: "t5", start: "11:00", end: "11:30",
+      id: "t5-free-time", day: "saturday", track: "t5", start: "11:00", end: "11:20",
       title: "Free time: exhibit hall or art contest",
       room: "Atrium",
       presenters: [],
@@ -313,7 +326,7 @@ window.CONVENTION = {
       handouts: []
     },
     {
-      id: "t5-republicans-democrats-debate", day: "saturday", track: "t5", start: "11:30", end: "13:00",
+      id: "t5-republicans-democrats-debate", day: "saturday", track: "t5", start: "11:30", end: "12:50",
       title: "Debate with BYU College Republicans and College Democrats, BYU Peacemaker Project",
       room: "Ballroom",
       presenters: [ { role: "Chair", name: "TBA" } ],
@@ -322,7 +335,7 @@ window.CONVENTION = {
       handouts: []
     },
     {
-      id: "t5-provo-panel", day: "saturday", track: "t5", start: "14:00", end: "15:30",
+      id: "t5-provo-panel", day: "saturday", track: "t5", start: "14:00", end: "15:20",
       title: "Provo Panel",
       room: "Ballroom",
       presenters: [
@@ -336,7 +349,7 @@ window.CONVENTION = {
       handouts: []
     },
     {
-      id: "t5-immigration-debate", day: "saturday", track: "t5", start: "15:30", end: "17:00",
+      id: "t5-immigration-debate", day: "saturday", track: "t5", start: "15:30", end: "16:50",
       title: "Debate on immigration",
       room: "Ballroom",
       presenters: [ { role: "Chair", name: "Sam Rechek" } ],

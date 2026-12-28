@@ -19,10 +19,11 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <title>Check-in sign</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@700&family=Open+Sans&display=swap">
 <style>
   @page {{ size: letter portrait; margin: 0.6in; }}
-  body {{ margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; text-align: center; color: #000; }}
-  h1 {{ font-size: 34pt; margin: 0.2in 0 0.1in; }}
+  body {{ margin: 0; font-family: "Open Sans", Helvetica, Arial, sans-serif; text-align: center; color: #000; }}
+  h1 {{ font-family: "Newsreader", Georgia, serif; font-size: 34pt; margin: 0.2in 0 0.1in; }}
   p {{ font-size: 22pt; margin: 0.1in 0; }}
   svg {{ width: 5.8in; height: 5.8in; }}
   .url {{ font: 16pt Consolas, monospace; overflow-wrap: anywhere; }}

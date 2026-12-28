@@ -216,6 +216,7 @@
       .concat(C.tracks.map(function (t) { return { id: t.id, text: t.label + ": " + t.name }; }));
     var note = trackFilter !== "all" && trackFilter !== "everyone"
       ? '<p class="quiet">Showing this track, plus sessions for everyone.</p>' : "";
+    if (C.trackTip) note = '<p class="tip">' + esc(C.trackTip) + "</p>" + note;
     return '<div class="filter" role="group" aria-label="Filter by track">' + options.map(function (o) {
       return '<button type="button" data-track="' + esc(o.id) + '" aria-pressed="' +
         (trackFilter === o.id) + '">' + esc(o.text) + "</button>";
@@ -228,7 +229,8 @@
         esc(d.label) + "<small>" + esc(shortDate(d)) + "</small></a>";
     }).join("") + "</nav>";
     return '<div id="now">' + nowSection() + "</div>" + surveys() + tabs +
-      "<h2>" + esc(longDate(day)) + "</h2>" + chips(day) + timeline(day);
+      "<h2>" + esc(longDate(day)) + "</h2>" +
+      (C.timeNote ? '<p class="tip">' + esc(C.timeNote) + "</p>" : "") + chips(day) + timeline(day);
   }
 
   // ---------- session page ----------
@@ -258,6 +260,7 @@
       "<dt>Where</dt><dd>" + esc(s.room || "TBA") + "</dd>" +
       (who.length ? "<dt>Who</dt><dd>" + who.map(esc).join("<br>") + "</dd>" : "") +
       "</dl>" +
+      (track && track.note ? '<p class="tip">' + esc(track.note) + "</p>" : "") +
       "<h2>About</h2><p>" + esc(s.about || "Details coming soon") + "</p>" +
       (s.note ? "<p>" + esc(s.note) + "</p>" : "") +
       "<h2>Handouts</h2>" + handoutLinks(s) +
@@ -349,6 +352,9 @@
   document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshNow(); });
 
   document.getElementById("site-name").textContent = C.name;
+  document.getElementById("site-logos").innerHTML = (C.logos || []).map(function (l) {
+    return '<img src="' + esc(l.file) + '" alt="' + esc(l.alt || "") + '">';
+  }).join("");
   document.getElementById("site-dates").textContent =
     C.days.map(longDate).join(" & ") + ", " + C.days[0].date.slice(0, 4);
   var tel = C.contact.phone.replace(/[^\d+]/g, "");
