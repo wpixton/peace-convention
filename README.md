@@ -20,6 +20,7 @@ the address: `?now=2027-02-20T09:45` (change the date and time as you like).
 - **Time:** `start` and `end` use the 24-hour clock (`"14:00"` is 2 PM). `approx: true` shows a `~` before the end time.
 - **Room:** `room: "Room 2269"`
 - **Presenters:** `presenters: [ "First Person", "Second Person" ]`
+- **Presenter details (optional):** `{ name: "Full Name", title: "Job title", about: "One line", link: "https://..." }` shows the extra lines on the session page.
 - **Description:** put it in `about: "..."`
 - **Quotes inside your text:** use curly quotes `“like this”`, not straight ones.
 

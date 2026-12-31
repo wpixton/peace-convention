@@ -67,6 +67,23 @@
     return out;
   }
 
+  // Session page: each name, plus title, background and link when the data has them.
+  function peopleDetail(s) {
+    var seen = {};
+    return (s.presenters || []).map(function (p) {
+      var text = people({ presenters: [p] })[0];
+      if (seen[text]) return "";
+      seen[text] = true;
+      var shown = typeof p === "object" && p.confirmed !== false && p.name;
+      var extra = !shown ? "" :
+        (p.title ? '<span class="who-info">' + esc(p.title) + "</span>" : "") +
+        (p.about ? '<span class="who-info">' + esc(p.about) + "</span>" : "") +
+        (/^https:\/\//.test(p.link || "") ?
+          '<a class="who-info" href="' + esc(p.link) + '" target="_blank" rel="noopener">More about ' + esc(p.name) + "</a>" : "");
+      return '<div class="who">' + esc(text) + extra + "</div>";
+    }).join("");
+  }
+
   // ---------- current time in Denver ----------
   function denverNow() {
     // For previewing: add ?now=2027-02-20T09:45 to the address.
@@ -258,7 +275,7 @@
       (track && track.limited ? '<p class="limited">Limited participation</p>' : "") +
       "<dl><dt>When</dt><dd>" + esc(longDate(day)) + "<br>" + esc(timeLabel(s)) + "</dd>" +
       "<dt>Where</dt><dd>" + esc(s.room || "TBA") + "</dd>" +
-      (who.length ? "<dt>Who</dt><dd>" + who.map(esc).join("<br>") + "</dd>" : "") +
+      (who.length ? "<dt>Who</dt><dd>" + peopleDetail(s) + "</dd>" : "") +
       "</dl>" +
       (track && track.note ? '<p class="tip">' + esc(track.note) + "</p>" : "") +
       "<h2>About</h2><p>" + esc(s.about || "Details coming soon") + "</p>" +
